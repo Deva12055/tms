@@ -1,0 +1,300 @@
+/* Pink & Orange Fusion Theme - Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Pink & Orange Fusion Color Palette */
+  --mf-primary: #ec4899;
+  --mf-secondary: #db2777;
+  --mf-tertiary: #f472b6;
+  --mf-accent: #f97316;
+  --mf-success: #10b981;
+  --mf-warning: #f59e0b;
+  --mf-danger: #ef4444;
+  
+  /* Background Colors */
+  --mf-bg-primary: #0a0a0a;
+  --mf-bg-secondary: #141414;
+  --mf-bg-card: rgba(255, 255, 255, 0.03);
+  --mf-bg-card-hover: rgba(255, 255, 255, 0.06);
+  
+  /* Glassmorphism */
+  --mf-glass-bg: rgba(20, 20, 20, 0.8);
+  --mf-glass-border: rgba(236, 72, 153, 0.3);
+  --mf-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  
+  /* Text Colors */
+  --mf-text-primary: #ffffff;
+  --mf-text-secondary: rgba(255, 255, 255, 0.7);
+  --mf-text-muted: rgba(255, 255, 255, 0.5);
+  
+  /* Gradients - Pink & Orange Fusion */
+  --mf-gradient-main: linear-gradient(135deg, #ec4899 0%, #db2777 40%, #f97316 100%);
+  --mf-gradient-glow: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+  --mf-gradient-bg: linear-gradient(135deg, #0a0a0a 0%, #141414 50%, #1a1a1a 100%);
+  
+  /* Animation */
+  --mf-transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --mf-glow: 0 0 20px rgba(236, 72, 153, 0.4);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--mf-gradient-bg);
+  background-attachment: fixed;
+  color: var(--mf-text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(236, 72, 153, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(244, 114, 182, 0.1) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: -1;
+  animation: flowBackground 20s ease-in-out infinite;
+}
+
+@keyframes flowBackground {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.1) rotate(3deg); }
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Black & Orange Outline Buttons */
+button {
+  cursor: pointer;
+  padding: 12px 24px;
+  border: 2px solid var(--mf-primary);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--mf-primary);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: var(--mf-transition);
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--mf-gradient-main);
+  transition: left 0.5s ease;
+  z-index: -1;
+}
+
+button:hover {
+  color: white;
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
+  transform: translateY(-2px);
+}
+
+button:hover::before {
+  left: 0;
+}
+
+button:disabled {
+  border-color: #4b5563;
+  color: #4b5563;
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+button:disabled::before {
+  display: none;
+}
+
+/* Pink & Orange Fusion Inputs */
+input, select, textarea {
+  padding: 14px 18px;
+  border: 2px solid rgba(236, 72, 153, 0.3);
+  border-radius: 14px;
+  font-size: 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: rgba(20, 20, 20, 0.8);
+  color: var(--mf-text-primary);
+  transition: var(--mf-transition);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--mf-text-muted);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--mf-primary);
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.2), var(--mf-glow);
+}
+
+input:hover, select:hover, textarea:hover {
+  border-color: var(--mf-primary);
+  background: rgba(30, 30, 30, 0.9);
+}
+
+select option {
+  background: var(--mf-bg-secondary);
+  color: var(--mf-text-primary);
+  padding: 10px;
+}
+
+/* Black & Orange Links */
+a {
+  color: var(--mf-accent);
+  text-decoration: none;
+  transition: var(--mf-transition);
+  position: relative;
+}
+
+a:hover {
+  color: var(--mf-primary);
+  text-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+}
+
+/* Black & Orange Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mf-bg-secondary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mf-gradient-main);
+  border-radius: 5px;
+  border: 2px solid var(--mf-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 50%, #ea580c 100%);
+}
+
+/* Glass Card Effect with Pink Border */
+.glass-card {
+  background: var(--mf-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2px solid rgba(236, 72, 153, 0.3);
+  border-radius: 20px;
+  box-shadow: var(--mf-glass-shadow);
+  transition: var(--mf-transition);
+}
+
+.glass-card:hover {
+  background: var(--mf-bg-card-hover);
+  border-color: var(--mf-primary);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(236, 72, 153, 0.2);
+}
+
+/* Black & Orange Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: var(--mf-text-primary);
+}
+
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+h3 {
+  font-weight: 600;
+}
+
+/* Flow Animation Classes */
+.flow-fade {
+  animation: flowFade 0.5s ease-out forwards;
+}
+
+@keyframes flowFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.flow-scale {
+  animation: flowScale 0.4s ease-out forwards;
+}
+
+@keyframes flowScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Glowing Orange Border Effect */
+.glow-border {
+  position: relative;
+}
+
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: var(--mf-gradient-main);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: var(--mf-transition);
+}
+
+.glow-border:hover::before {
+  opacity: 1;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Status Colors */
+.status-success { color: var(--mf-success); }
+.status-warning { color: var(--mf-warning); }
+.status-danger { color: var(--mf-danger); }
+.status-info { color: var(--mf-accent); }
+

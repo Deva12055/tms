@@ -1,0 +1,149 @@
+/* Pink & Orange Fusion Theme - Export Button */
+.export-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.export-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 2px solid rgba(236, 72, 153, 0.5);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--mf-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  cursor: pointer;
+  transition: var(--mf-transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.export-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--mf-gradient-main);
+  transition: left 0.5s ease;
+  z-index: -1;
+}
+
+.export-btn:hover {
+  border-color: transparent;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+}
+
+.export-btn:hover::before {
+  left: 100%;
+}
+
+.export-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.export-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 180px;
+  background: var(--mf-glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 2px solid rgba(236, 72, 153, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(236, 72, 153, 0.1);
+  overflow: hidden;
+  z-index: 100;
+  animation: dropdownFade 0.3s ease;
+}
+
+@keyframes dropdownFade {
+  from { 
+    opacity: 0; 
+    transform: translateY(-10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+.export-dropdown button {
+  width: 100%;
+  padding: 14px 18px;
+  border: none;
+  background: none;
+  color: var(--mf-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: var(--mf-transition);
+  border-radius: 0;
+  box-shadow: none;
+  position: relative;
+}
+
+.export-dropdown button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--mf-gradient-main);
+  opacity: 0;
+  transition: var(--mf-transition);
+}
+
+.export-dropdown button:hover {
+  background: var(--mf-bg-card-hover);
+  color: var(--mf-text-primary);
+  transform: none;
+  box-shadow: none;
+  padding-left: 22px;
+}
+
+.export-dropdown button:hover::before {
+  opacity: 1;
+}
+
+.export-dropdown button:not(:last-child) {
+  border-bottom: 1px solid rgba(236, 72, 153, 0.15);
+}
+
+.export-wrapper {
+  position: relative;
+}
+
+@media (max-width: 640px) {
+  .export-container {
+    justify-content: flex-start;
+  }
+  
+  .export-btn {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+  
+  .export-dropdown {
+    min-width: 160px;
+  }
+  
+  .export-dropdown button {
+    padding: 12px 16px;
+    font-size: 0.85rem;
+  }
+}
+
